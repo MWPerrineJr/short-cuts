@@ -100,3 +100,30 @@
 - No badges, long background, tables of contents, or restated code comments.
 - Link to other docs instead of duplicating them.
 - Update the README in the same change whenever setup steps, commands, or config change.
+## Default Tech Stack
+Applies to every project unless the project's own AGENTS.md overrides it.
+
+### Language & environment
+- Python first; R only when asked, after the Python version works
+- Env/deps: `uv` (pyproject.toml + uv.lock). Never pip-install into the global env
+- Lint/format: `ruff` (PEP 8)
+- Secrets in `.env` (gitignored); load with python-dotenv; never hardcode keys
+
+### Testing
+- `pytest` for all tests, in `tests/`, files named `test_*.py`
+- Run with `uv run pytest`; add tests alongside new functions
+
+### Data & ML
+- DataFrames: pandas (default), Polars for large data
+- ML: scikit-learn; plotting: matplotlib
+- Notebooks: VS Code Jupyter / Interactive Window
+
+### Apps & AI
+- UI: Streamlit (dashboards), Gradio (chat/demos)
+- LLM orchestration: LangChain family
+- No default LLM provider; ask which one before wiring one in
+- Vector store: Supabase + pgvector
+- Workflow automation: n8n when low-code fits
+
+### Machine
+- macOS, zsh, VS Code (also Cursor)
