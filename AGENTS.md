@@ -127,3 +127,8 @@ Applies to every project unless the project's own AGENTS.md overrides it.
 
 ### Machine
 - macOS, zsh, VS Code (also Cursor)
+
+### Tool conflicts (these win over any plugin defaults)
+- Env manager is always `uv`; never bootstrap pixi, poetry, or conda
+- Experiment tracking: MLflow (skore reports OK for evaluation only)
+- Pipelines: plain sklearn Pipeline/ColumnTransformer unless I ask for skrub
