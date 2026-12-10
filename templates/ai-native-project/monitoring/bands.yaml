@@ -1,0 +1,25 @@
+# Control bands for one monitored metric. Detection is deterministic: no model
+# decides whether there is a problem. Claude is only invoked once a band is
+# breached, and the tier sets what it may do.
+#
+# Good metrics for DS projects: prediction drift (PSI), live accuracy once labels
+# arrive, input row count or null rate, LLM eval pass rate, latency, cost per call.
+
+metric: daily_psi_score
+data_file: monitoring/metric_history.csv   # columns: timestamp,value (one row per period)
+baseline_window: 30                        # periods used for the rolling mean / std
+rules: western_electric                    # 1 point >3σ; 2 of 3 >2σ; 4 of 5 >1σ; 8 in a row one side
+
+tiers:
+  1sigma: { action: log }
+  2sigma:
+    action: diagnose
+    # Read-only investigation, e.g.:
+    # claude -p "$(cat monitoring/last_breach.json) Diagnose this breach. Read-only. \
+    #   Write your findings as a new intent in docs/intents/ using docs/intent.md as the template." \
+    #   --allowedTools "Read,Grep,Glob,Write(docs/intents/**)"
+    tools: "Read,Grep,Glob"
+  3sigma:
+    action: propose
+    # Claude may open a PR or run a pre-approved runbook. Never deploys on its own.
+    routes: [pull_request, "runbook:rollback-model"]

@@ -1,0 +1,17 @@
+# Model gate: copied from the acceptance criteria in docs/spec.md.
+# check_thresholds.py reads reports/metrics.json and fails (exit 1) if any rule fails.
+#
+# reports/metrics.json should look like:
+#   {"model": {"roc_auc": 0.81, "brier": 0.12}, "baseline": {"roc_auc": 0.70, "brier": 0.18},
+#    "git_sha": "abc123", "created_at": "2026-12-10T12:00:00Z"}
+
+metrics_file: reports/metrics.json
+
+rules:
+  - metric: roc_auc
+    direction: higher        # higher | lower is better
+    min: 0.75                # absolute floor (use max: for lower-is-better metrics)
+    beat_baseline_by: 0.03   # model must beat baseline by at least this much
+  - metric: brier
+    direction: lower
+    max: 0.20
