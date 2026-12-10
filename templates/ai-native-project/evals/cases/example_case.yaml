@@ -1,0 +1,14 @@
+# One eval case for LLM / agent work. Collect 20-50 real examples like this.
+# Every production incident should become a new case.
+id: example-001
+source: <where this example came from: real request, incident, edge case>
+input: |
+  <the prompt, question or document the system receives>
+expected: |
+  <the accepted answer, or the key facts it must contain>
+checks:
+  - type: contains            # contains | not_contains | regex | json_schema | llm_judge | tests_pass
+    value: <required phrase or fact>
+  - type: not_contains
+    value: <something that must never appear, e.g. PII or a hallucinated field>
+tags: [happy-path]
